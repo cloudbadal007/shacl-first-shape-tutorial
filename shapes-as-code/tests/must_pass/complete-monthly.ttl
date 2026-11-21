@@ -1,0 +1,6 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:  <http://example.org/> .
+
+ex:case a ex:MonthlySpendingSummary ;
+    ex:publishedOn "2026-10-31"^^xsd:date ;
+    ex:publicUrl <https://example.org/stats/case> .

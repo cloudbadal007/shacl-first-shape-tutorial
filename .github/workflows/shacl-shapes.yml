@@ -1,0 +1,24 @@
+name: SHACL shape tests
+
+on:
+  pull_request:
+    paths:
+      - "shapes-as-code/**"
+  push:
+    branches: [main]
+    paths:
+      - "shapes-as-code/**"
+
+jobs:
+  test-shapes:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shapes-as-code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python check_shapes.py
