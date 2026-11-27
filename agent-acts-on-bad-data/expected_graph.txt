@@ -1,0 +1,7 @@
+Orders with an approved supplier (what the graph returns):
+- po-101 -> initech
+- po-102 -> acme
+- po-103 -> globex
+- po-104 -> initech
+- po-105 -> acme
+- po-105 -> initech

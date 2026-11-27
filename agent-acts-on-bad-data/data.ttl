@@ -1,0 +1,22 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:  <http://example.org/> .
+
+# Suppliers, all marked "approved" in the supplier master
+ex:acme    a ex:Supplier ; ex:status "approved" ; ex:hasContract ex:contract-acme .
+ex:globex  a ex:Supplier ; ex:status "approved" .
+ex:initech a ex:Supplier ; ex:status "approved" ; ex:hasContract ex:contract-initech .
+
+ex:contract-acme    a ex:Contract ; ex:endDate "2026-06-30"^^xsd:date ; ex:limit 50000 .
+ex:contract-initech a ex:Contract ; ex:endDate "2027-12-31"^^xsd:date ; ex:limit 100000 .
+
+# Purchase orders an agent has been asked to approve
+ex:po-101 a ex:PurchaseOrder ; ex:supplier ex:initech ;
+    ex:amount 30000 ; ex:orderDate "2026-11-20"^^xsd:date .
+ex:po-102 a ex:PurchaseOrder ; ex:supplier ex:acme ;
+    ex:amount 20000 ; ex:orderDate "2026-11-20"^^xsd:date .
+ex:po-103 a ex:PurchaseOrder ; ex:supplier ex:globex ;
+    ex:amount 12000 ; ex:orderDate "2026-11-20"^^xsd:date .
+ex:po-104 a ex:PurchaseOrder ; ex:supplier ex:initech ;
+    ex:amount 150000 ; ex:orderDate "2026-11-20"^^xsd:date .
+ex:po-105 a ex:PurchaseOrder ; ex:supplier ex:initech , ex:acme ;
+    ex:amount 8000 ; ex:orderDate "2026-11-20"^^xsd:date .

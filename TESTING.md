@@ -40,3 +40,14 @@ Checks one small record at a time against the step-6 shapes. Each test name is a
 | The lesson | empty data passes, so always test with a bad record |
 
 "Any link passes, even one that does not work" is on purpose: as the article says, `sh:nodeKind sh:IRI` checks that the value is a link, not that the link works.
+
+## Companion articles: `shacl-vs-owl/` and `agent-acts-on-bad-data/`
+
+Each companion-article folder has its own `test_outputs.py` (does every script still print exactly what its article shows), and `agent-acts-on-bad-data/` also has a `test_rules.py` (each of its three policy rules on its own, including boundary cases). These run from inside their own folder, against their own pinned `requirements.txt`:
+
+```bash
+cd shacl-vs-owl && python test_outputs.py
+cd agent-acts-on-bad-data && python test_outputs.py && python test_rules.py
+```
+
+The `test-examples` job in [`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs both on every push and pull request.

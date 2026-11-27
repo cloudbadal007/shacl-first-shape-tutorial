@@ -1,0 +1,6 @@
+Safe to act on all orders: False
+- po-102: The supplier has no contract in force on the order date.
+- po-103: The supplier has no contract in force on the order date.
+- po-104: The order amount exceeds the supplier's contract limit.
+- po-105: A purchase order needs exactly one supplier.
+- po-105: The supplier has no contract in force on the order date.

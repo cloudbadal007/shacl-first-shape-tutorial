@@ -19,3 +19,22 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python test_outputs.py
       - run: python test_rules.py
+
+  test-examples:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        folder: [shacl-vs-owl, agent-acts-on-bad-data]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.folder }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python test_outputs.py
+      - run: python test_rules.py
+        if: matrix.folder == 'agent-acts-on-bad-data'

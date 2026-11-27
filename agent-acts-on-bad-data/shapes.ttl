@@ -1,0 +1,38 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+
+ex:PurchaseOrderShape
+    a sh:NodeShape ;
+    sh:targetClass ex:PurchaseOrder ;
+    sh:property [
+        sh:path ex:supplier ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A purchase order needs exactly one supplier." ;
+    ] ;
+    sh:sparql [
+        sh:message "The supplier has no contract in force on the order date." ;
+        sh:select """
+            PREFIX ex: <http://example.org/>
+            SELECT $this WHERE {
+                $this ex:supplier ?supplier ; ex:orderDate ?date .
+                FILTER NOT EXISTS {
+                    ?supplier ex:hasContract ?contract .
+                    ?contract ex:endDate ?end .
+                    FILTER (?end >= ?date)
+                }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "The order amount exceeds the supplier's contract limit." ;
+        sh:select """
+            PREFIX ex: <http://example.org/>
+            SELECT $this WHERE {
+                $this ex:supplier ?supplier ; ex:orderDate ?date ; ex:amount ?amount .
+                ?supplier ex:hasContract ?contract .
+                ?contract ex:endDate ?end ; ex:limit ?limit .
+                FILTER (?end >= ?date && ?amount > ?limit)
+            }
+        """ ;
+    ] .
