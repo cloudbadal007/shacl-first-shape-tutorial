@@ -1,0 +1,46 @@
+# The ontology layer, written out as a file.
+#
+# Nothing in this folder loads this file: ask_graph.py queries data.ttl
+# directly, and validate.py checks data.ttl against shapes.ttl alone. It
+# exists so a reader can see what "the ontology" is pointing to when the
+# article says it "defines what things mean": the kinds of things, how
+# they relate, and the rule that an order has exactly one supplier.
+#
+# That last restriction is also why an OWL reasoner would not catch po-105
+# the way SHACL does. Told that every ex:PurchaseOrder has exactly one
+# ex:supplier, and finding po-105 with two, an open-world reasoner doesn't
+# conclude the data is wrong — it concludes ex:initech and ex:acme must be
+# the same supplier. See shacl-vs-owl/ for that behaviour run for real.
+
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.org/> .
+
+# The kinds of things
+ex:Supplier      a owl:Class .
+ex:Contract      a owl:Class .
+ex:PurchaseOrder a owl:Class .
+
+# How they relate
+ex:hasContract a owl:ObjectProperty ;
+    rdfs:domain ex:Supplier ;
+    rdfs:range  ex:Contract .
+
+ex:supplier a owl:ObjectProperty ;
+    rdfs:domain ex:PurchaseOrder ;
+    rdfs:range  ex:Supplier .
+
+# A contract has an end date and a spending limit
+ex:endDate a owl:DatatypeProperty ; rdfs:domain ex:Contract ; rdfs:range xsd:date .
+ex:limit   a owl:DatatypeProperty ; rdfs:domain ex:Contract ; rdfs:range xsd:integer .
+
+# An order has an amount and a date, and exactly one supplier
+ex:amount    a owl:DatatypeProperty ; rdfs:domain ex:PurchaseOrder ; rdfs:range xsd:integer .
+ex:orderDate a owl:DatatypeProperty ; rdfs:domain ex:PurchaseOrder ; rdfs:range xsd:date .
+
+ex:PurchaseOrder rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty ex:supplier ;
+    owl:cardinality "1"^^xsd:nonNegativeInteger
+] .

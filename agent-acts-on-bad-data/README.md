@@ -28,11 +28,21 @@ flowchart LR
 
 The graph answers the question it is asked ("is the supplier approved?"). It never checks contract dates or spending limits because nothing asked it to. The SHACL check tests the same data against the actual policy and reports what fails, before the agent is allowed to act.
 
+## Which file is which layer
+
+| Layer | File | What it holds |
+|---|---|---|
+| **Ontology** | `vocab.ttl` | The kinds of things (`Supplier`, `Contract`, `PurchaseOrder`), how they relate (`hasContract`, `supplier`), and the rule that an order has exactly one supplier — written as OWL, not loaded by either script. See the note at the top of the file for why that one restriction is also why an OWL reasoner would not catch po-105 the way SHACL does. |
+| **Knowledge graph** | `data.ttl` | The ontology's classes and properties filled in with real suppliers, contracts and five purchase orders — the graph `ask_graph.py` queries. |
+| **Validation (SHACL)** | `shapes.ttl` | The three policy rules `validate.py` checks `data.ttl` against. |
+| **Semantic layer** | — | Not a file here; the article's `approved_spend` metric is illustrative only. |
+
 ## Files
 
 | File | What it is |
 |---|---|
 | `data.ttl` | Suppliers, contracts and five purchase orders (fictional) |
+| `vocab.ttl` | The ontology: the classes, relations and the "exactly one supplier" rule, for reference — not loaded by any script in this folder |
 | `shapes.ttl` | Three rules: exactly one supplier, a contract in force on the order date, and the amount within the contract limit |
 | `ask_graph.py` | The query an agent might run: orders whose supplier is approved |
 | `validate.py` | The SHACL check before the agent acts |
