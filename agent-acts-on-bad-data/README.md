@@ -1,6 +1,6 @@
 # Ontology, Knowledge Graph or Semantic Layer? None of Them Stops Your AI Agent Acting on Bad Data
 
-Working files for the Medium article of the same name: [ARTICLE_URL](ARTICLE_URL)
+Working files for the Medium article of the same name: [Ontology, Knowledge Graph or Semantic Layer? None of Them Stops Your AI Agent Acting on Bad Data](https://medium.com/@cloudpankaj/ontology-knowledge-graph-or-semantic-layer-none-of-them-stops-your-ai-agent-acting-on-bad-data-3a437c15fa64?sk=19e690bd421f8a53ff0141514bc7dcfd)
 
 Five purchase orders, all from suppliers marked "approved". A graph query returns all five as fine to act on. A SHACL check finds that four of them should not be approved.
 

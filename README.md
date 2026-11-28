@@ -266,7 +266,7 @@ Inside each step folder:
 
 - Next: [Treat Your SHACL Shapes Like Code: Tests That Must Always Fail](https://medium.com/@cloudpankaj/treat-your-shacl-shapes-like-code-tests-that-must-always-fail-1d38963c4e02?sk=7790e837286f6ea782b7ceefdb3ce8ec) — the test suite and CI workflow are in [`shapes-as-code/`](shapes-as-code)
 - [SHACL vs OWL Reasoners: The Same Rule, Opposite Answers](https://medium.com/@cloudpankaj/shacl-vs-owl-reasoners-the-same-rule-opposite-answers-c3fc5dbb9b70) — working files in [`shacl-vs-owl/`](shacl-vs-owl)
-- [Ontology, Knowledge Graph or Semantic Layer? None of Them Stops Your AI Agent Acting on Bad Data](ARTICLE_URL) — working files in [`agent-acts-on-bad-data/`](agent-acts-on-bad-data)
+- [Ontology, Knowledge Graph or Semantic Layer? None of Them Stops Your AI Agent Acting on Bad Data](https://medium.com/@cloudpankaj/ontology-knowledge-graph-or-semantic-layer-none-of-them-stops-your-ai-agent-acting-on-bad-data-3a437c15fa64?sk=19e690bd421f8a53ff0141514bc7dcfd) — working files in [`agent-acts-on-bad-data/`](agent-acts-on-bad-data)
 - Background: [Why Enterprise Stacks Never Adopted SHACL, and Why Agents Need It Now](https://medium.com/@cloudpankaj/why-enterprise-stacks-never-adopted-shacl-and-why-agents-need-it-now-f92ce4cb39dc)
 - [OPA, Cedar or SHACL: Which One Should Check Your AI Agent's Actions?](https://medium.com/@cloudpankaj/opa-cedar-or-shacl-which-one-should-check-your-ai-agents-actions-450983485001?sk=6e3518e9d9365f6757816cd58e066738)
 - [W3C SHACL specification](https://www.w3.org/TR/shacl/)
